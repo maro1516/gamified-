@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  /* moroccoaitour.com Brand Theme Configuration */
+  :root {
+    --mat-linen: #F6F3ED;
+    --mat-linen-soft: #FAF7F0;
+    --mat-linen-card: #FFFFFF;
+    --mat-sand-border: #DED8CA;
+    --mat-sand-border-soft: #EAE5DA;
+
+    --mat-gold: #8C6A1C;
+    --mat-gold-hover: #755714;
+    --mat-gold-bright: #D4AF37;
+
+    --mat-emerald: #0F4C3A;
+    --mat-emerald-deep: #14332B;
+    --mat-terracotta: #9A3412;
+    --mat-cobalt: #1D4ED8;
+
+    --mat-ink: #1E293B;
+    --mat-ink-deep: #0F172A;
+    --mat-slate: #64748B;
+
+    --font-display: 'Playfair Display', Georgia, Cambria, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--mat-linen);
+    color: var(--mat-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle Moroccan geometric zellige background motif matching moroccoaitour.com */
+.bg-zellige-linen {
+  background-color: var(--mat-linen);
+  background-image:
+    radial-gradient(rgba(140, 106, 28, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(15, 76, 58, 0.055) 1px, var(--mat-linen) 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Zellige lattice header accent pattern for overlays & popups */
+.mat-zellige-strip {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(140, 106, 28, 0.1) 0px,
+      rgba(140, 106, 28, 0.1) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 76, 58, 0.08) 0px,
+      rgba(15, 76, 58, 0.08) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+}
+
+/* Theme surfaces & cohesive navigation/movement button tokens */
+.mat-card-surface {
+  background-color: var(--mat-linen-card);
+  border: 1px solid var(--mat-sand-border);
+  color: var(--mat-ink);
+}
+
+.mat-hud-panel {
+  background-color: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: #F8FAFC;
+}
+
+.mat-btn-primary {
+  background-color: var(--mat-gold);
+  color: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mat-btn-primary:hover {
+  background-color: var(--mat-gold-hover);
+}
+
+.mat-btn-dpad {
+  background-color: rgba(246, 243, 237, 0.12);
+  border: 1px solid rgba(222, 216, 202, 0.25);
+  color: #FAF7F0;
+  transition: background-color 120ms ease, transform 100ms ease, border-color 120ms ease;
+}
+
+.mat-btn-dpad:hover {
+  background-color: rgba(140, 106, 28, 0.35);
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+.mat-btn-dpad-active {
+  background-color: var(--mat-gold);
+  border-color: #FDE68A;
+  color: #FFFFFF;
+  transform: scale(0.95);
+}
+
+.mat-btn-look-active {
+  background-color: var(--mat-emerald);
+  border-color: #6EE7B7;
+  color: #FFFFFF;
+  transform: scale(0.95);
+}
+
+/* Crisp HUD stroke readability without CSS backdrop-blur over live media */
+.hud-text-shadow {
+  text-shadow: 0 1px 3px rgba(9, 13, 22, 0.92), 0 0 12px rgba(9, 13, 22, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

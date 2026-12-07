@@ -1,0 +1,6 @@
+{
+  "name": "Morocco AI Tour — Playable World Explorer",
+  "description": "Gamified real-time playable world explorer for Morocco powered by Genie 4. Describe a scene, upload a photo, or step into iconic medinas, riads, coastal ramparts, and Sahara dunes using keyboard or mobile touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
